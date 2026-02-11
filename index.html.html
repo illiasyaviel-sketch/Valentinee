@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+#intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ff4b5c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+#intro button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 20px;
+}
+
+img {
+  width: 220px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+button.openBtn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+.heart {
+  position: fixed;
+  top: -10px;
+  color: pink;
+  font-size: 20px;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <h1>Hi Love ❤️</h1>
+  <button onclick="startSurprise()">Click for a Surprise</button>
+</div>
+
+<div class="container">
+
+  <img src="Jhania.jpg" alt="My Love">
+
+ <h1>Hi mahal ko Jhania Rose Jakalal ❤️</h1> 
+<button class="openBtn" onclick="showMessage()">Open My Message 💌</button> 
+<div id="message" class="hidden"> 
+<p>Mula kay Pieter, salamat kasi dumating ka sa buhay ko. Ang dami kong masasayang moments dahil sa’yo. Sana alam mo ‘yan. Sorry din kung minsan nasisira ko mood mo hahahaha.</p> 
+
+<p>Ayokong mawala ka at ayokong gumawa ng kahit ano na magpapalayo sa’yo. Gagawin ko lahat para lagi tayong magkasama. Lagi kitang dinadasal na sana lagi mo pa rin akong maalala diyan, at sana ganun ka rin sa’kin.</p> 
+
+<p>Ayokong masaktan ka, ayokong mawala ka, at ayokong pagselosin ka. Gagawin ko ang best ko para sa’tin. Pasensya na kung LDR pa tayo ngayon, pero gusto ko talaga makipagkita sa’yo. Gusto kitang makita at yakapin.</p> 
+
+<p>Maraming salamat mahal ko sa pagdating mo sa buhay ko. Sana tayo pa rin hanggang dulo, amen. I love you babyykoo. Mwapss.</p> 
+
+<p>Pieter mong pogi baby.</p> 
+<p>Pieter ❤️</p>
+
+<audio id="bgMusic"> <source src="Song.mp3" type="audio/mpeg"> </audio>
+
+  </div>
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById("message").classList.remove("hidden");
+}
+
+function startSurprise() {
+document.getElementById("intro").style.display = "none";
+document.getElementById("bgMusic").play();
+createHearts();
+}
+
+function createHearts() {
+  setInterval(function() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 3 + Math.random() * 5 + "s";
+    document.body.appendChild(heart);
+    setTimeout(function() {
+      heart.remove();
+    }, 8000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
